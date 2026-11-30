@@ -34,7 +34,7 @@ export function Portrait() {
             <Code2 className="size-4" aria-hidden="true" />
           </span>
           <span className="leading-tight">
-            <span className="block text-sm font-medium text-fg tabular-nums">2.5+ years</span>
+            <span className="block text-sm font-medium text-fg tabular-nums">3 years</span>
             <span className="block text-micro font-normal text-muted">React.js · Next.js</span>
           </span>
         </div>

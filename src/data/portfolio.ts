@@ -27,7 +27,7 @@ export const profile: Profile = {
   valueProposition:
     "I build scalable, responsive and accessible web applications with React.js and Next.js — clean, maintainable code that serves real business goals.",
   summary: [
-    "Dedicated, results-driven Front-End Developer with 2.5+ years of professional experience at TGB INFOTECH, specialising in HTML, CSS (SCSS), JavaScript, React.js and Next.js, with hands-on Node.js experience for backend integration.",
+    "Dedicated, results-driven Front-End Developer with 3 years of professional experience at TGB INFOTECH, specialising in HTML, CSS (SCSS), JavaScript, React.js and Next.js, with hands-on Node.js experience for backend integration.",
     "I develop scalable, responsive and user-friendly web applications with a focus on component-based architecture, performance optimisation, API integration and seamless user experiences.",
   ],
   workStyle:
@@ -67,7 +67,7 @@ export const openToWork = {
 };
 
 export const stats: Stat[] = [
-  { value: "2.5+", label: "Years experience", detail: "TGB INFOTECH · Dec 2023 – Present" },
+  { value: "3", label: "Years experience", detail: "TGB INFOTECH · Dec 2023 – Present" },
   { value: "6", label: "Product domains", detail: "EdTech, AI, OTT, ESG, analytics & dashboards" },
   { value: "8.77", label: "B.Tech CGPA", detail: "Asansol Engineering College (MAKAUT)" },
 ];
@@ -135,7 +135,7 @@ export const experience: ExperienceItem[] = [
     start: "Dec 2023",
     end: "Present",
     startISO: "2023-12",
-    duration: "2.5+ yrs",
+    duration: "3 yrs",
     summary:
       "Building scalable, responsive web applications across education, AI, OTT media, ESG and analytics.",
     highlights: [

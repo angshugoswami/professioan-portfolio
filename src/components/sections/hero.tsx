@@ -11,7 +11,7 @@ export function Hero() {
   const current = experience[0];
   const facts = [
     { label: "Based in", value: `${profile.country} · ${profile.timezone.label}` },
-    { label: "Experience", value: "2.5+ years" },
+    { label: "Experience", value: "3 years" },
     { label: "Currently", value: `${current.role}, ${current.company}` },
     { label: "Open to", value: "Remote · Hybrid · On-site · Relocation" },
   ];
