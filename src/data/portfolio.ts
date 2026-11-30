@@ -46,7 +46,7 @@ export const profile: Profile = {
   },
   cv: {
     href: "/cv/Sugato-Goswami-CV.pdf",
-    fileName: "Sugato-Goswami-CV.pdf",
+    fileName: "Sugato-Goswami-Front-End-Developer-CV.pdf",
   },
   socials: [
     {
