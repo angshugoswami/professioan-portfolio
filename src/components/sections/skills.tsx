@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { SkillsExplorer } from "@/components/sections/skills-explorer";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { SkillIcon } from "@/components/ui/skill-icon";
 import { skillGroups } from "@/data/portfolio";
 
 const marqueeSkills = skillGroups.flatMap((g) => g.skills.slice(0, 6));
@@ -27,8 +28,9 @@ export function Skills() {
           {[...marqueeSkills, ...marqueeSkills].map((s, i) => (
             <span
               key={`${s}-${i}`}
-              className="flex items-center gap-8 text-lg font-medium whitespace-nowrap text-fg"
+              className="flex items-center gap-3 text-lg font-medium whitespace-nowrap text-fg [&>span:last-child]:ml-5"
             >
+              <SkillIcon skill={s} className="size-8" />
               {s}
               <span className="size-1.5 rounded-full bg-lime" />
             </span>

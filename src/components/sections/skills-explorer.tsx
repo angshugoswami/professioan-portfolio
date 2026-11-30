@@ -3,6 +3,8 @@
 import { AnimatePresence, m } from "framer-motion";
 import { useId, useRef, useState } from "react";
 
+import { SkillIcon } from "@/components/ui/skill-icon";
+import { skillGroupIcons } from "@/data/skill-icons";
 import type { SkillGroup } from "@/data/types";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +40,7 @@ export function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
       >
         {groups.map((g, i) => {
           const selected = g.id === activeId;
+          const GroupIcon = skillGroupIcons[g.id];
           return (
             <button
               key={g.id}
@@ -52,13 +55,26 @@ export function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
               onClick={() => setActiveId(g.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "flex min-h-12 shrink-0 items-center justify-between gap-4 rounded-[8px] border px-4 text-left text-sm font-medium transition-colors duration-[400ms] ease-power2",
+                "flex min-h-12 shrink-0 items-center justify-between gap-4 rounded-[8px] border py-2 pr-4 pl-2.5 text-left text-sm font-medium transition-colors duration-[400ms] ease-power2",
                 selected
                   ? "border-transparent bg-inverse text-on-inverse"
                   : "border-border text-muted hover:border-fg hover:text-fg",
               )}
             >
-              {g.label}
+              <span className="flex items-center gap-3">
+                {GroupIcon && (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "grid size-7 place-items-center rounded-[6px] transition-colors duration-[400ms] ease-power2",
+                      selected ? "bg-lime text-on-lime" : "bg-surface text-fg",
+                    )}
+                  >
+                    <GroupIcon className="size-4" strokeWidth={1.75} />
+                  </span>
+                )}
+                {g.label}
+              </span>
               <span className={cn("hidden text-micro tabular-nums lg:inline", !selected && "text-accent")}>
                 {String(g.skills.length).padStart(2, "0")}
               </span>
@@ -81,18 +97,30 @@ export function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
             animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }}
             exit={{ opacity: 0, transition: { duration: 0.12, ease: [0.3, 0, 1, 1] } }}
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-h3 text-fg">{active.label}</h3>
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-border pb-6">
+              <div>
+                <p className="text-micro text-accent tabular-nums">
+                  {String(active.skills.length).padStart(2, "0")} skills
+                </p>
+                <h3 className="mt-1 text-h1 text-fg">{active.label}</h3>
+              </div>
               <p className="text-sm text-muted">{active.description}</p>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {active.skills.map((skill) => (
-                <li
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+              {active.skills.map((skill, i) => (
+                <m.li
                   key={skill}
-                  className="rounded-[8px] border border-border bg-bg px-4 py-2.5 text-sm font-medium text-fg transition-colors duration-[400ms] ease-power2 hover:border-fg"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { delay: Math.min(i * 0.03, 0.24), duration: 0.3, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className="group/skill flex items-center gap-3 rounded-[8px] border border-border bg-bg p-2.5 pr-4 text-sm font-medium text-fg transition-colors duration-[400ms] ease-power2 hover:border-fg"
                 >
+                  <SkillIcon skill={skill} className="group-hover/skill:-translate-y-0.5" />
                   {skill}
-                </li>
+                </m.li>
               ))}
             </ul>
           </m.div>
