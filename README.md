@@ -1,72 +1,50 @@
-# Sugato Goswami — Portfolio
+# Sugato Goswami: portfolio
 
-Personal portfolio of **Sugato Goswami**, Full Stack Developer | Front End Specialist.
-Built with Next.js 16 (App Router, Cache Components), TypeScript (strict), Tailwind CSS v4,
-Framer Motion and next-themes, styled with the tese design system.
+A 3D storytelling portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, React Three Fiber, drei, Framer Motion and Lenis. It contains no image files: every visual is drawn with shaders, geometry, CSS, SVG or type.
 
-## Quick start
+## Run locally
+
+Needs Node.js 20.9 or newer.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the values
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
 
-| Script              | What it does                         |
-| ------------------- | ------------------------------------ |
-| `npm run dev`       | Start the dev server                 |
-| `npm run build`     | Production build                     |
-| `npm run start`     | Serve the production build           |
-| `npm run lint`      | ESLint (Next.js + TypeScript rules)  |
-| `npm run typecheck` | `tsc --noEmit`                       |
-| `npm run format`    | Prettier (with Tailwind class order) |
+Open http://localhost:3000. To test the production version, run `npm run build`, then `npm start`.
 
-## Environment variables
+## Update the content
 
-| Name                   | Required         | Purpose                                                             |
-| ---------------------- | ---------------- | ------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Yes (production) | Canonical URL for metadata, sitemap, robots, Open Graph and JSON-LD |
+All text and links are in `src/data/profile.ts`. Links are optional: one that is `null` is left off the page. `profile.links.github` is `null` for now; add your URL to show a GitHub button in the contact section.
 
-## Customising content
+To replace the CV, overwrite `public/Sugato-Goswami-CV.pdf`. Page colours are at the top of `src/app/globals.css`; bead colours are in `src/lib/formations.ts`.
 
-**All content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts).** Edit that one file to
-update the profile, stats, skills, experience, projects, education, certifications, services and
-work modes. Look for `TODO` comments for missing information (GitHub, project links,
-certifications).
+## Deploy on Vercel
 
-- **Photo:** `public/images/sugato-goswami.jpg` (used unmodified; cropped only via CSS).
-- **CV:** `public/cv/Sugato-Goswami-CV.pdf`. Replace the file and keep the name, or update `profile.cv`.
-- **Design tokens:** colours (tese tokens), radii, fluid type and motion easing are CSS variables at the
-  top of [`src/app/globals.css`](src/app/globals.css) (light in `:root`, dark in `.dark`).
+1. Commit the project and push it to a GitHub repository.
+2. On https://vercel.com/new, import the repository. Vercel detects Next.js, so keep the default settings.
+3. Select Deploy.
+4. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` to it (for example `https://example.com`) and redeploy, so search and social previews use the right address.
 
-## Project structure
+## Get found on Google
 
-```
-src/
-├── app/                  # Routes, metadata, OG image, sitemap, robots, 404, error, loading
-├── components/
-│   ├── layout/           # Navbar, footer, scroll progress
-│   ├── motion/           # Reveal animation primitive
-│   ├── sections/         # One component per page section
-│   ├── seo/              # JSON-LD (Person + WebSite)
-│   └── ui/               # Small reusable UI pieces
-├── data/                 # ← Typed portfolio content (edit me)
-└── lib/                  # Utilities and site config
-```
+The page already has a title, description, structured data, sitemap, robots file and social preview, all built from `src/data/profile.ts`. After the site is live:
 
-## Deploying to Vercel
+1. Set `NEXT_PUBLIC_SITE_URL` to your final address and redeploy.
+2. In [Google Search Console](https://search.google.com/search-console), add the site as a URL prefix property and choose the HTML tag method. Put the value from `content="..."` in `GOOGLE_SITE_VERIFICATION`, redeploy, then select Verify.
+3. Submit `sitemap.xml` under Sitemaps, then use URL Inspection on the home page and select Request indexing.
+4. Link to the site from LinkedIn, GitHub and anywhere else you have a profile.
+5. When you change the content, update `profile.updated`.
 
-1. Push this folder to a GitHub repository.
-2. On [vercel.com/new](https://vercel.com/new), import the repo (framework auto-detected).
-3. Add `NEXT_PUBLIC_SITE_URL` (Project → Settings → Environment Variables).
-4. Deploy. Add a custom domain and set `NEXT_PUBLIC_SITE_URL` to it, then redeploy.
+## How the 3D story works
 
-## Quality notes
+One set of beads takes a new shape for each chapter: sea, sphere, network, chart, double helix, five skill objects (browser, database, neural network, conversation, gear), graduation cap and paper plane. Clicking the page sends a ripple through them. The shapes are in `src/lib/formations.ts`, in the same order as the chapters in `src/app/page.tsx`. If you add a role or project, add a shape for it, update `STAGES` and `SKILLS_STAGE`, and add its side to `SIDES` in `src/components/story/scene.tsx`.
 
-- Server Components by default; client JS only for interactivity (nav, theme, motion, modal).
-- `LazyMotion` + `m` components keep Framer Motion small; `MotionConfig reducedMotion="user"`
-  and CSS honour `prefers-reduced-motion`.
-- Styled with the [tese design system](https://tese.io/design): `--tese-*` tokens, Poppins, flat
-  surfaces + hairlines (no shadows/gradients/glass), one lime action per view, tese motion curves.
-- Accessible: skip link, landmark structure, single `h1`, keyboard-operable tabs and dialog,
-  focus trapping in the mobile menu, visible focus rings, WCAG AA colour pairs in both themes.
+`src/lib/hooks.ts` picks a detail level after the page has loaded:
+
+| Level | When                                                       | What is shown                               |
+| ----- | ---------------------------------------------------------- | ------------------------------------------- |
+| high  | Capable computers                                          | 1,900 beads that react to cursor and scroll |
+| low   | Phones, touch devices, low memory or few cores, data saver | 800 simpler beads that react to scroll      |
+| still | Reduced motion is on                                       | Shapes change per chapter without animating |
+| none  | No WebGL, or software rendering only                       | A still SVG version of the sea              |
