@@ -22,8 +22,8 @@ export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: re
 
 /**
  * none:  no usable WebGL, or not checked yet. Show the SVG version.
- * still: reduced motion. Shapes change between chapters without animating.
- * low:   phones and low-power devices. Fewer, simpler beads.
+ * still: reduced motion. A single still frame.
+ * low:   phones and low-power devices. Fewer dots, simpler lines.
  * high:  full scene.
  */
 export type Tier = "none" | "still" | "low" | "high";

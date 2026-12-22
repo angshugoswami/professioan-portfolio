@@ -1,6 +1,6 @@
 # Sugato Goswami: portfolio
 
-A 3D storytelling portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, React Three Fiber, drei, Framer Motion and Lenis. It contains no image files: every visual is drawn with shaders, geometry, CSS, SVG or type.
+A portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, React Three Fiber, drei, Framer Motion and Lenis. It contains no image files: every visual is drawn with shaders, geometry, CSS, SVG or type. The design system follows https://tese.io/design: Poppins, black on white and stone, lime for primary actions only, 8px and 12px corners, hairlines instead of shadows, and short, calm motion.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open http://localhost:3000. To test the production version, run `npm run build`,
 
 All text and links are in `src/data/profile.ts`. Links are optional: one that is `null` is left off the page. `profile.links.github` is `null` for now; add your URL to show a GitHub button in the contact section.
 
-To replace the CV, overwrite `public/Sugato-Goswami-CV.pdf`. Page colours are at the top of `src/app/globals.css`; bead colours are in `src/lib/formations.ts`.
+To replace the CV, overwrite `public/Sugato-Goswami-CV.pdf`. Colours, type sizes, corners and motion timings are design tokens at the top of `src/app/globals.css`.
 
 ## Deploy on Vercel
 
@@ -36,15 +36,17 @@ The page already has a title, description, structured data, sitemap, robots file
 4. Link to the site from LinkedIn, GitHub and anywhere else you have a profile.
 5. When you change the content, update `profile.updated`.
 
-## How the 3D story works
+## How the 3D works
 
-One set of beads takes a new shape for each chapter: sea, sphere, network, chart, double helix, five skill objects (browser, database, neural network, conversation, gear), graduation cap and paper plane. Clicking the page sends a ripple through them. The shapes are in `src/lib/formations.ts`, in the same order as the chapters in `src/app/page.tsx`. If you add a role or project, add a shape for it, update `STAGES` and `SKILLS_STAGE`, and add its side to `SIDES` in `src/components/story/scene.tsx`.
+The hero shows a dotted globe whose arcs link one hub to six systems, with lime pulses travelling along them (`src/components/globe`, geometry in `src/lib/globe.ts`). The places are abstract, not real locations. The same geometry draws the still SVG fallback and the social preview image.
 
-`src/lib/hooks.ts` picks a detail level after the page has loaded:
+Each role and the Helixa project has one tilted presentation scene, drawn in HTML and CSS 3D (`src/components/scenes`): a client onboarding console for tese.io, a fan of three product screens for TGB Infotech, and an exploded stack of Helixa's layers. Each eases to its resting angle as it scrolls into view. If you add a role, add its scene to the `scenes` list in `src/components/sections/experience.tsx`.
 
-| Level | When                                                       | What is shown                               |
-| ----- | ---------------------------------------------------------- | ------------------------------------------- |
-| high  | Capable computers                                          | 1,900 beads that react to cursor and scroll |
-| low   | Phones, touch devices, low memory or few cores, data saver | 800 simpler beads that react to scroll      |
-| still | Reduced motion is on                                       | Shapes change per chapter without animating |
-| none  | No WebGL, or software rendering only                       | A still SVG version of the sea              |
+`src/lib/hooks.ts` picks a detail level for the globe after the page has loaded:
+
+| Level | When                                                       | What is shown                                |
+| ----- | ---------------------------------------------------------- | -------------------------------------------- |
+| high  | Capable computers                                          | The globe turns with time, scroll and cursor |
+| low   | Phones, touch devices, low memory or few cores, data saver | Fewer dots; turns with time and scroll       |
+| still | Reduced motion is on                                       | A still globe; presentation scenes lie flat  |
+| none  | No WebGL, or software rendering only                       | The SVG globe                                |

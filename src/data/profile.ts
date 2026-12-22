@@ -4,8 +4,8 @@
  */
 
 export type Role = {
-  /** Story line above the company name. */
-  chapter: string;
+  /** Short label above the company name. */
+  label: string;
   title: string;
   company: string;
   note?: string;
@@ -28,11 +28,16 @@ export type Project = {
   url: string | null;
 };
 
+/** The places skills were used, shown as the ends of the skills pipeline. */
+export type Destination = "tese.io" | "TGB Infotech" | "Helixa";
+
 export type SkillGroup = {
   name: string;
   skills: string[];
   /** Where these skills were used. */
   usedIn: string;
+  /** The same, as pipeline destinations. */
+  usedAt: Destination[];
 };
 
 export type Education = {
@@ -46,7 +51,7 @@ export type Education = {
 
 export const profile = {
   /** Date of your last content change. Search engines read it. */
-  updated: "2026-12-21",
+  updated: "2026-12-22",
   name: "Sugato Goswami",
   title: "Forward Deployed Engineer | Full Stack Developer | AI/LLM Integration",
   experienceLine: "3 years of experience",
@@ -75,7 +80,7 @@ export const profile = {
 
 export const experience: Role[] = [
   {
-    chapter: "Right now",
+    label: "Current role",
     title: "Forward Deployed Engineer",
     company: "tese.io",
     note: "ESG and sustainability data platform",
@@ -90,7 +95,7 @@ export const experience: Role[] = [
     ],
   },
   {
-    chapter: "Before that",
+    label: "Previous role",
     title: "Front-End Developer",
     company: "TGB Infotech",
     start: "December 2023",
@@ -156,6 +161,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: "Front-End",
     usedIn: "Used at TGB Infotech across EdTech, OTT, AI-powered and ESG products.",
+    usedAt: ["TGB Infotech"],
     skills: [
       "React.js",
       "Next.js",
@@ -172,12 +178,14 @@ export const skillGroups: SkillGroup[] = [
   {
     name: "Back-End and Data",
     usedIn: "Used for backend integration at TGB Infotech, and to build Helixa.",
+    usedAt: ["TGB Infotech", "Helixa"],
     skills: ["Node.js", "Express.js", "REST APIs", "MongoDB", "JSON"],
   },
   {
     name: "AI and Integration",
     usedIn:
       "Used in Helixa's model router and MCP client, and in client integrations at tese.io.",
+    usedAt: ["Helixa", "tese.io"],
     skills: [
       "LLM Integration",
       "AI Agents",
@@ -192,6 +200,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: "Client-Facing",
     usedIn: "Used at tese.io with sustainability, finance and IT teams.",
+    usedAt: ["tese.io"],
     skills: [
       "Customer Onboarding",
       "Requirements Gathering",
@@ -204,6 +213,7 @@ export const skillGroups: SkillGroup[] = [
     name: "Tools and Practices",
     usedIn:
       "Used at TGB Infotech in Agile sprints with Git-based code review and releases.",
+    usedAt: ["TGB Infotech"],
     skills: [
       "Git",
       "GitHub",
@@ -215,6 +225,13 @@ export const skillGroups: SkillGroup[] = [
       "ChatGPT",
     ],
   },
+];
+
+/** The ends of the skills pipeline, top to bottom. */
+export const destinations: { name: Destination; kind: string; detail: string }[] = [
+  { name: "TGB Infotech", kind: "Previous role", detail: "Front-End Developer" },
+  { name: "Helixa", kind: "Personal project", detail: "Multi-Tenant AI Agent Platform" },
+  { name: "tese.io", kind: "Current role", detail: "Forward Deployed Engineer" },
 ];
 
 export const education: Education[] = [
@@ -240,12 +257,26 @@ export const education: Education[] = [
   },
 ];
 
-/** Headings that carry the story from chapter to chapter. */
-export const chapters = {
-  projects: "Also building",
-  skills: "What I work with",
-  education: "Where it started",
-  contact: "What comes next",
+/** Section headings and the one line under each. */
+export const sections = {
+  experience: {
+    title: "Experience",
+    description:
+      "Three years building production web applications, now alongside client teams.",
+  },
+  projects: {
+    title: "Projects",
+    description: "What I build outside client work.",
+  },
+  skills: {
+    title: "Skills",
+    description: "Each skill group, piped into the roles and project where it was used.",
+  },
+  education: { title: "Education", description: "Engineering degree and schooling." },
+  contact: {
+    title: "Contact",
+    description: "Email is the quickest way to reach me.",
+  },
 };
 
 export const nav = [

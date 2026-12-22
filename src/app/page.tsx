@@ -1,32 +1,21 @@
-import { Experience, Projects, Summary } from "@/components/sections/chapters";
+import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
-import { EducationChapter } from "@/components/sections/education";
+import { Education } from "@/components/sections/education";
+import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
+import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
-import { Backdrop } from "@/components/story/backdrop";
-import { StoryThread } from "@/components/story/story-thread";
-import { StillSea } from "@/components/story/still-sea";
 
-/**
- * The order here is the order of the 3D shapes in src/lib/formations.ts.
- * If you add or remove a chapter, add or remove its shape too.
- */
 export default function Home() {
   return (
-    <>
-      <Backdrop>
-        <StillSea />
-      </Backdrop>
-      <main id="main">
-        <Hero />
-        <Summary />
-        <Experience />
-        <Projects />
-        <Skills />
-        <EducationChapter />
-        <Contact />
-      </main>
-      <StoryThread />
-    </>
+    <main id="main">
+      <Hero />
+      <About />
+      <Experience />
+      <Projects />
+      <Skills />
+      <Education />
+      <Contact />
+    </main>
   );
 }
