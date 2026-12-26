@@ -41,14 +41,14 @@ export function Header() {
         <nav
           id="site-nav"
           aria-label="Main"
-          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-[4.5rem] border-b border-rule bg-paper md:static md:block md:border-0 md:bg-transparent`}
+          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-[4.5rem] border-b border-rule bg-paper lg:static lg:block lg:border-0 lg:bg-transparent`}
         >
-          <ul className="wrap flex flex-col py-2 md:w-auto md:flex-row md:items-center md:gap-8 md:py-0">
+          <ul className="wrap flex flex-col py-2 lg:w-auto lg:flex-row lg:items-center lg:gap-8 lg:py-0">
             {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="nav-link block py-3 md:py-0"
+                  className="nav-link block py-3 lg:py-0"
                   aria-current={current === item.id ? "location" : undefined}
                   onClick={() => setOpen(false)}
                 >
@@ -68,7 +68,7 @@ export function Header() {
           </a>
           <button
             type="button"
-            className="btn btn-secondary min-h-10 md:hidden"
+            className="btn btn-secondary min-h-10 lg:hidden"
             aria-expanded={open}
             aria-controls="site-nav"
             onClick={() => setOpen(!open)}
