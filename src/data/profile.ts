@@ -26,9 +26,17 @@ export type Project = {
   name: string;
   subtitle: string;
   stack: string[];
+  /** Shown as a status chip, for example "Building". */
+  status?: string;
   points: string[];
+  /** A short heading for each point, in the same order. */
+  pointTitles?: string[];
   /** The path one agent action takes, shown as a diagram. */
-  flow?: { title: string; steps: { name: string; detail: string }[] };
+  flow?: {
+    title: string;
+    /** The status each step shows while the animated run passes through it. */
+    steps: { name: string; detail: string; status: string; waiting?: string }[];
+  };
   controls?: { name: string; items: string[] }[];
   /** Optional link. Nothing is shown while it is null. */
   url: string | null;
@@ -147,6 +155,8 @@ export const projects: Project[] = [
     name: "Helixa",
     subtitle: "Multi-Tenant AI Agent Platform",
     stack: ["Next.js", "TypeScript", "MongoDB", "MCP", "OAuth 2.1"],
+    status: "Building",
+    pointTitles: ["Agents with human approval", "LLM model router", "Secure tool access"],
     points: [
       "Platform where organisations connect their own applications and assign work to AI agents (assistant, onboarding and operations agents), with humans approving any write action.",
       "Built an LLM model router with data-classification rules, so sensitive data only goes to approved models, plus task boards, run history, approvals and per-tenant budgets.",
@@ -158,20 +168,29 @@ export const projects: Project[] = [
         {
           name: "Agent",
           detail: "An assistant, onboarding or operations agent takes on a task.",
+          status: "Task received",
         },
         {
           name: "Model router",
           detail:
             "Data-classification rules send sensitive data only to approved models.",
+          status: "Model approved",
         },
-        { name: "Human approval", detail: "A person approves any write action." },
+        {
+          name: "Human approval",
+          detail: "A person approves any write action.",
+          status: "Approved",
+          waiting: "Waiting for a person",
+        },
         {
           name: "Signed tool call",
           detail: "A short-lived, HMAC-signed token authorises the call.",
+          status: "Token signed",
         },
         {
           name: "Tenant system",
           detail: "The organisation's own connected application.",
+          status: "Call delivered",
         },
       ],
     },

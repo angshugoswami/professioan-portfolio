@@ -593,6 +593,140 @@
   }
 }
 
+/* Projects: showcase panel, capability cards, animated agent run */
+@layer components {
+  .project-stage {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border-radius: var(--radius-container);
+    background-color: var(--color-surface);
+    background-image: radial-gradient(rgb(0 0 0 / 0.08) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  .project-stage .scene {
+    background: transparent;
+  }
+  .cap-num {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-control);
+    background: var(--color-ink);
+    color: var(--color-lime);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .control-icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+  .chip.is-live::before {
+    animation: live-dot 1.6s var(--ease-standard) infinite;
+  }
+
+  .run-track {
+    position: absolute;
+    top: 7px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: var(--color-rule);
+  }
+  .run-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-olive);
+    transform-origin: left;
+    transition: transform 900ms var(--ease-standard);
+  }
+  .run-packet {
+    position: absolute;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--color-lime);
+    box-shadow:
+      0 0 0 1.5px var(--color-ink),
+      0 0 0 7px rgb(187 219 72 / 0.3);
+    transition:
+      left 900ms var(--ease-standard),
+      opacity 300ms var(--ease-standard);
+  }
+  .run-packet.is-waiting {
+    animation: wait-pulse 0.9s var(--ease-standard) infinite alternate;
+  }
+  .run-stage {
+    position: relative;
+  }
+  .run-node {
+    display: none;
+  }
+  .run-card {
+    height: 100%;
+    transition:
+      border-color 300ms var(--ease-standard),
+      transform 500ms var(--ease-swap),
+      box-shadow 500ms var(--ease-swap);
+  }
+  .run-stage.is-queued .run-card {
+    opacity: 0.7;
+  }
+  .run-stage.is-active .run-card,
+  .run-stage.is-waiting .run-card {
+    border-color: var(--color-olive);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px -20px rgb(0 0 0 / 0.3);
+  }
+  .run-stage.is-waiting .run-card {
+    border-color: var(--color-warn);
+  }
+  @media (min-width: 1024px) {
+    .run-node {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 16px;
+      height: 16px;
+      margin: 0 auto 1.25rem;
+      border: 2px solid var(--color-rule);
+      border-radius: 50%;
+      background: var(--color-paper);
+      transition:
+        border-color 300ms var(--ease-standard),
+        background-color 300ms var(--ease-standard);
+    }
+    .run-stage:not(.is-queued) .run-node {
+      border-color: var(--color-ink);
+      background: var(--color-lime);
+    }
+    .run-stage.is-gate .run-node {
+      border-radius: 4px;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+@keyframes live-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes wait-pulse {
+  to {
+    box-shadow:
+      0 0 0 1.5px var(--color-ink),
+      0 0 0 12px rgb(187 219 72 / 0.15);
+  }
+}
+
 /* Education timeline */
 @layer components {
   .edu-line {
@@ -767,6 +901,8 @@
   .hero-card-bob,
   .layer-pulse,
   .edu-packet,
+  .chip.is-live::before,
+  .run-packet,
   .role-node.is-current::after,
   .pipe-flow,
   .port-pulse,
