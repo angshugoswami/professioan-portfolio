@@ -31,7 +31,7 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-md"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">

@@ -727,6 +727,135 @@
   }
 }
 
+/* Contact: rows, business card and footer on ink */
+@layer components {
+  .chip-dark {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    color: var(--color-paper);
+  }
+  .contact-row {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+    transition: background-color var(--duration-moderate) var(--ease-standard);
+  }
+  .contact-icon {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-control);
+    color: var(--color-lime);
+    transition:
+      background-color var(--duration-moderate) var(--ease-standard),
+      color var(--duration-moderate) var(--ease-standard);
+  }
+  .contact-row:hover .contact-icon {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .contact-link {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .contact-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .contact-row {
+    position: relative;
+  }
+  .contact-row:hover .contact-link {
+    color: var(--color-lime);
+  }
+  .contact-arrow {
+    color: rgb(255 255 255 / 0.5);
+    transition:
+      transform 400ms var(--ease-swap),
+      color var(--duration-fast);
+  }
+  .contact-row:hover .contact-arrow {
+    color: var(--color-lime);
+    transform: translate(3px, -3px);
+  }
+  .copy-btn {
+    position: relative;
+    z-index: 1;
+    min-width: 4.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-control);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+  .copy-btn:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .copy-btn.is-copied {
+    border-color: var(--color-lime);
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .live-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-lime);
+    animation: live-dot 1.6s var(--ease-standard) infinite;
+  }
+
+  .card-stage {
+    perspective: 1200px;
+    animation: bob 8s ease-in-out infinite;
+  }
+  .biz-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 16px;
+    background:
+      radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px) 0 0 / 16px 16px,
+      #111110;
+    box-shadow:
+      0 30px 60px -30px rgb(0 0 0 / 0.9),
+      0 0 0 1px rgb(0 0 0);
+    transform: rotateX(8deg) rotateY(-12deg);
+  }
+  .biz-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--color-lime);
+  }
+  .biz-mark {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border-radius: var(--radius-control);
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .footer-link {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .footer-link:hover {
+    color: var(--color-lime);
+  }
+}
+
 /* Education timeline */
 @layer components {
   .edu-line {
@@ -901,6 +1030,8 @@
   .hero-card-bob,
   .layer-pulse,
   .edu-packet,
+  .live-dot,
+  .card-stage,
   .chip.is-live::before,
   .run-packet,
   .role-node.is-current::after,
