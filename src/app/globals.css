@@ -504,6 +504,95 @@
   }
 }
 
+/* Experience: career line, role nodes and company tiles */
+@layer components {
+  .fact {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+  }
+  .career-line {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: 7px;
+    width: 2px;
+    background: var(--color-rule);
+  }
+  .career-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-olive);
+    transform-origin: top;
+  }
+  .career-tip {
+    position: absolute;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--color-lime);
+    box-shadow:
+      0 0 0 1.5px var(--color-ink),
+      0 0 0 6px rgb(187 219 72 / 0.3);
+  }
+  .role-node {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-rule);
+    border-radius: 50%;
+    background: var(--color-paper);
+    transition:
+      border-color 300ms var(--ease-standard),
+      background-color 300ms var(--ease-standard),
+      transform 400ms var(--ease-swap);
+  }
+  .is-reached > .role-node {
+    border-color: var(--color-ink);
+    background: var(--color-lime);
+    transform: scale(1.1);
+  }
+  .role-node.is-current::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 1.5px solid var(--color-lime-deep);
+    border-radius: 50%;
+    animation: port-pulse 2.4s var(--ease-enter) infinite;
+  }
+  .role-mark {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transform: perspective(500px) rotateX(12deg) rotateY(-16deg);
+    box-shadow: 4px 6px 0 -1px var(--color-rule);
+    transition: transform 500ms var(--ease-swap);
+  }
+  .role-mark.is-current {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-lime);
+    font-size: 1.25rem;
+    box-shadow: 4px 6px 0 -1px var(--color-lime-deep);
+  }
+  .role:hover .role-mark {
+    transform: perspective(500px) rotateX(0) rotateY(0);
+  }
+}
+
 /* Education timeline */
 @layer components {
   .edu-line {
@@ -678,6 +767,7 @@
   .hero-card-bob,
   .layer-pulse,
   .edu-packet,
+  .role-node.is-current::after,
   .pipe-flow,
   .port-pulse,
   .mini-pipe::after {

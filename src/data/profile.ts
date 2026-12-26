@@ -11,8 +11,14 @@ export type Role = {
   note?: string;
   /** Company website. The company name links to it. */
   url?: string;
+  /** Short initials shown in the company tile. */
+  mark: string;
   start: string;
   end: string;
+  /** Tools and areas named in this role's points. */
+  stack: string[];
+  /** A caption for the illustration beside this role. */
+  scene: string;
   points: string[];
 };
 
@@ -51,7 +57,7 @@ export type Education = {
 
 export const profile = {
   /** Date of your last content change. Search engines read it. */
-  updated: "2026-12-22",
+  updated: "2026-12-27",
   name: "Sugato Goswami",
   title: "Forward Deployed Engineer | Full Stack Developer | AI/LLM Integration",
   experienceLine: "3 years of experience",
@@ -85,8 +91,19 @@ export const experience: Role[] = [
     company: "tese.io",
     note: "ESG and sustainability data platform",
     url: "https://tese.io/",
+    mark: "t",
     start: "December 2026",
     end: "Present",
+    stack: [
+      "Client onboarding",
+      "ESG data collection",
+      "Reporting frameworks",
+      "REST APIs",
+      "JSON data pipelines",
+      "MCP",
+      "OAuth 2.1",
+    ],
+    scene: "Illustration: a client onboarding plan and its integrations.",
     points: [
       "Work directly with client sustainability, finance and IT teams to onboard them onto tese.io, from tenant, user and role setup through to their first reporting cycle.",
       "Configure ESG data collection, reporting frameworks and metric catalogues to match each client's reporting scope.",
@@ -98,8 +115,22 @@ export const experience: Role[] = [
     label: "Previous role",
     title: "Front-End Developer",
     company: "TGB Infotech",
+    mark: "TGB",
     start: "December 2023",
     end: "December 2026",
+    stack: [
+      "React.js",
+      "Next.js",
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3/SCSS",
+      "Node.js",
+      "REST APIs",
+      "Git",
+      "Agile",
+    ],
+    scene:
+      "Illustration: the kinds of product built, ESG reporting, learning and streaming.",
     points: [
       "Built and maintained web applications in React.js, Next.js, JavaScript (ES6+), HTML5 and CSS3/SCSS, with Node.js for backend integration, across several client products.",
       "Developed ESG dashboards, analytics views and sustainability reporting screens that turned large datasets into charts and tables business users could act on.",
@@ -263,6 +294,13 @@ export const sections = {
     title: "Experience",
     description:
       "Three years building production web applications, now alongside client teams.",
+    /** The summary row above the roles. Every value is from the CV. */
+    facts: [
+      { value: "3 years", label: "Building production web applications" },
+      { value: "2 companies", label: "tese.io and TGB Infotech" },
+      { value: "4 product areas", label: "ESG, EdTech, OTT and media, AI-powered apps" },
+      { value: "Client-facing", label: "With sustainability, finance and IT teams" },
+    ],
   },
   projects: {
     title: "Projects",
